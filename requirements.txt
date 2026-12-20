@@ -1,6 +1,4 @@
-Package           Version
------------------ -------
 fastapi==0.168.3
 pydantic==2.14.4
-pytest==9.2.0
 scikit-learn==1.10.0
+pytest==9.2.0

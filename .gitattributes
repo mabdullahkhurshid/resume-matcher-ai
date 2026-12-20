@@ -1,0 +1,2 @@
+# Keep the dataset byte-identical on every operating system
+*.jsonl text eol=lf

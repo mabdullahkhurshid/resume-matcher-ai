@@ -7,6 +7,8 @@ It runs on a normal laptop CPU and needs no API keys.
 
 ## Setup (Windows PowerShell)
 
+You need Git and Python 3.12 or newer.
+
 **1. Clone the repo**
 
 ```powershell
@@ -18,11 +20,13 @@ cd resume-matcher-ai
 
 ```powershell
 python -m venv .venv
+Set-ExecutionPolicy -Scope Process Bypass -Force
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-On Mac or Linux, activate with `source .venv/bin/activate`.
+`Set-ExecutionPolicy` lets PowerShell run the activate script in this window only.
+On Mac or Linux, skip that line and activate with `source .venv/bin/activate`.
 
 **3. Generate the data and run the tests**
 

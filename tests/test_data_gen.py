@@ -1,6 +1,9 @@
 from datetime import datetime
+from pathlib import Path
 
 from matcher.data_gen import generate_dataset, write_dataset
+
+SAVED_DATA = Path(__file__).parent.parent / "data" / "synthetic"
 
 
 def test_same_seed_gives_same_data():
@@ -20,6 +23,15 @@ def test_files_are_byte_identical(tmp_path):
         file_a = tmp_path / "a" / f"{name}.jsonl"
         file_b = tmp_path / "b" / f"{name}.jsonl"
         assert file_a.read_bytes() == file_b.read_bytes()
+
+
+def test_matches_the_saved_files(tmp_path):
+    # The saved files came from another run, so this checks across machines too
+    write_dataset(generate_dataset(seed=42), tmp_path)
+    for name in ["candidates", "jobs", "outcomes"]:
+        new_file = tmp_path / f"{name}.jsonl"
+        saved_file = SAVED_DATA / f"{name}.jsonl"
+        assert new_file.read_bytes() == saved_file.read_bytes()
 
 
 def test_row_counts():

@@ -35,6 +35,14 @@ python src/matcher/data_gen.py
 pytest
 ```
 
+You should see these counts, then `8 passed` from pytest:
+
+```
+candidates: 300 rows
+jobs: 60 rows
+outcomes: 1200 rows
+```
+
 ## Dataset
 
 Files are saved in `data/synthetic/`. All data is fake.
@@ -45,7 +53,8 @@ Files are saved in `data/synthetic/`. All data is fake.
 | `jobs.jsonl` | 60 | Title, required and preferred skills, date |
 | `outcomes.jsonl` | 1,200 | Who applied, when, and whether they were shortlisted |
 
-- **Reproducible:** seed 42 gives the same files every time.
+- **Reproducible:** seed 42 gives the same files every time. A test compares new
+  output with the saved files, byte for byte.
 - **Messy on purpose:** mixed casing, skill aliases such as `Node.js` and
   `NodeJS`, and fresh graduates with few or no skills.
 
@@ -53,5 +62,6 @@ Files are saved in `data/synthetic/`. All data is fake.
 
 - `src/matcher/data_gen.py`: creates the dataset
 - `tests/`: checks the dataset
+- `.github/workflows/`: runs the tests on Linux and Windows for each Pull Request
 - `taxonomy/`, `ranking/`, `safety/`, `api/` in `src/matcher/`: empty for now,
   used in later weeks

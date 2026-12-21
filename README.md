@@ -35,7 +35,7 @@ python src/matcher/data_gen.py
 pytest
 ```
 
-You should see these counts, then `8 passed` from pytest:
+You should see these counts, then `24 passed` from pytest:
 
 ```
 candidates: 300 rows
@@ -58,10 +58,19 @@ Files are saved in `data/synthetic/`. All data is fake.
 - **Messy on purpose:** mixed casing, skill aliases such as `Node.js` and
   `NodeJS`, and fresh graduates with few or no skills.
 
+## Design
+
+- [RFC-001: Matching Assistant](docs/rfc-001-matching-assistant.md) describes how the matcher
+  will work: two-stage ranking, skill taxonomy, API response, leakage and fairness rules.
+- `python scripts/rfc_prototype.py` checks the RFC's latency and fairness claims
+  (about 30 seconds).
+
 ## Project structure
 
 - `src/matcher/data_gen.py`: creates the dataset
-- `tests/`: checks the dataset
+- `tests/`: checks the dataset and the RFC's examples
+- `docs/`: design documents
+- `scripts/`: the RFC prototype
 - `.github/workflows/`: runs the tests on Linux and Windows for each Pull Request
 - `taxonomy/`, `ranking/`, `safety/`, `api/` in `src/matcher/`: empty for now,
   used in later weeks
